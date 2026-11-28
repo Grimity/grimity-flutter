@@ -19,4 +19,9 @@ Future<void> main() async {
   await Fastlane.readOnly("development", "com.grimity.flutter", env);
   await Fastlane.readOnly("appstore", "com.grimity.flutter", env);
   await Fastlane.readOnly("adhoc", "com.grimity.flutter", env);
+
+  // 알림 이미지 처리 확장의 프로비저닝 프로필도 가져오기.
+  await Fastlane.readOnly('development', 'com.grimity.flutter.NotificationService', env);
+  await Fastlane.readOnly('appstore', 'com.grimity.flutter.NotificationService', env);
+  await Fastlane.readOnly('adhoc', 'com.grimity.flutter.NotificationService', env);
 }
