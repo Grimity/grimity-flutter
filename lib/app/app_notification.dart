@@ -5,6 +5,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -170,7 +171,7 @@ abstract final class AppNotification {
       // 이미지가 있으면 다운로드하고, 실패한 경우 오류를 기록한 뒤 텍스트 알림만 표시.
       if (imageUrl != null) {
         try {
-          image = await DefaultCacheManager().getSingleFile(imageUrl);
+          image = await _loadNotificationImage(imageUrl);
         } catch (error, stack) {
           FirebaseCrashlytics.instance.recordError(error, stack);
         }
@@ -206,6 +207,43 @@ abstract final class AppNotification {
         notificationDetails: details,
         payload: jsonEncode(message.toMap()),
       );
+    }
+  }
+
+  /// 이미지를 캐시하고, iOS 알림에서 지원되도록 PNG로 변환합니다.
+  static Future<File> _loadNotificationImage(String url) async {
+    final cache = DefaultCacheManager();
+    final file = await cache.getSingleFile(url);
+
+    // Android는 WebP를 지원하므로 원본 이미지를 사용.
+    if (Platform.isAndroid) return file;
+
+    final codec = await ui.instantiateImageCodec(
+      await file.readAsBytes(),
+    );
+
+    try {
+      final frame = await codec.getNextFrame();
+
+      try {
+        final png = await frame.image.toByteData(format: .png);
+        if (png == null) {
+          throw StateError('알림 이미지를 PNG로 변환하지 못했습니다.');
+        }
+
+        return await cache.putFile(
+          '$url#notification',
+          png.buffer.asUint8List(
+            png.offsetInBytes,
+            png.lengthInBytes,
+          ),
+          fileExtension: 'png',
+        );
+      } finally {
+        frame.image.dispose();
+      }
+    } finally {
+      codec.dispose();
     }
   }
 
