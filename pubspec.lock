@@ -220,12 +220,11 @@ packages:
   custom_image_crop:
     dependency: transitive
     description:
-      path: "."
-      ref: HEAD
-      resolved-ref: "6446e3317396a262071c2b01a0849187e0729323"
-      url: "https://github.com/MTtankkeo/flutter-custom-image-crop"
-    source: git
-    version: "0.1.1"
+      name: custom_image_crop
+      sha256: efa69247eecf3897de72da8e6e95f0562f4a934e831a2bb9babd6690f7d8eb25
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.2"
   dart_quill_delta:
     dependency: transitive
     description:
@@ -713,10 +712,10 @@ packages:
     dependency: transitive
     description:
       name: flutter_scroll_bottom_sheet
-      sha256: ee63d1de02dbf8c65ee9606f7a3d438c5b26782b1120a0761168dd0f123e37f8
+      sha256: "27c2ea627edafb098045f6fdbe23e079ec9b5ce5903fd92434ab74ad03f6e5d0"
       url: "https://pub.dev"
     source: hosted
-    version: "1.4.0"
+    version: "1.4.1"
   flutter_secure_storage:
     dependency: "direct main"
     description:
@@ -828,7 +827,7 @@ packages:
     description:
       path: "packages/gds_flutter"
       ref: HEAD
-      resolved-ref: "3e89540fbca1e05f279f2f3e6aa29f9af7a42e0f"
+      resolved-ref: ef1fb8d094669fe5100f329d5158162937da3b27
       url: "https://github.com/Grimity/gds-flutter.git"
     source: git
     version: "0.0.0"
