@@ -105,6 +105,14 @@ class FollowingFeeds extends StatelessWidget {
               key: ValueKey('feed-${feed.id}:comment-count'),
             );
 
+            // 팔로잉 피드 조회수 집계.
+            if (feed.id.isNotEmpty) {
+              context.stateOf(
+                PutFeedsByIdView(id: feed.id).request,
+                key: ValueKey(feed.id),
+              );
+            }
+
             return Column(
               crossAxisAlignment: .start,
               mainAxisSize: .min,

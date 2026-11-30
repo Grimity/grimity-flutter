@@ -46,10 +46,15 @@ class FeedDetailPage extends StatelessWidget {
       drawer: const AppSidebar(),
       body: detailService.page(
         loaded: (data) {
-          // 차단된 작성자의 피드인 경우.
-          if (data.author.isBlocked) {
-            GdsToast.show('차단된 계정이에요', status: .negative);
-          }
+          context.onInitState(() {
+            // 피드 조회수 집계.
+            PutFeedsByIdView(id: id).request();
+
+            // 차단된 작성자의 피드인 경우.
+            if (data.author.isBlocked) {
+              GdsToast.show('차단된 계정이에요', status: .negative);
+            }
+          });
 
           return Column(
             children: [
