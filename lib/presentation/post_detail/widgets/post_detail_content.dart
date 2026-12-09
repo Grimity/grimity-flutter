@@ -55,7 +55,7 @@ class PostDetailContent extends StatelessWidget {
             },
           ),
 
-          // 조회 수와 작성일 표시.
+          // 조회 수와 작성일 표시
           GdsUserInfo.normal(
             viewCount: viewCount,
             date: data.createdAt,

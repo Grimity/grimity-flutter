@@ -46,6 +46,7 @@ dependencies:
   google_sign_in: ^7.2.0
   sign_in_with_apple: ^8.2.0
   kakao_flutter_sdk_user: ^2.0.1
+
   # Open API 코드 생성기
   pervice_openapi:
     git:

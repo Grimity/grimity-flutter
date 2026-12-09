@@ -35,7 +35,7 @@ class FeedRankingCalendar extends StatelessWidget {
           child: Row(
             mainAxisAlignment: .spaceBetween,
             children: [
-              // 이전 연도 버튼 표시.
+              // 이전 연도 버튼 표시
               GdsButton.icon(
                 type: .normal,
                 icon: .chevronLeft,
@@ -43,10 +43,10 @@ class FeedRankingCalendar extends StatelessWidget {
                 enabled: year.value > releaseDate.year,
               ),
 
-              // 조회 연도 표시.
+              // 조회 연도 표시
               GdsText('${year.value}', color: .textGrayBold, style: .label1),
 
-              // 다음 연도 버튼 표시.
+              // 다음 연도 버튼 표시
               GdsButton.icon(
                 type: .normal,
                 icon: .chevronRight,
@@ -57,7 +57,7 @@ class FeedRankingCalendar extends StatelessWidget {
           ),
         ),
 
-        // 12개월을 3열의 선택 카드 형태로 표시.
+        // 12개월을 3열의 선택 카드 형태로 표시
         ...List.generate(4, (row) {
           return Row(
             spacing: 6,

@@ -113,7 +113,7 @@ class ProfileFeeds extends StatelessWidget with GdsTabView {
               items: [
                 .new(label: '전체'),
 
-                // 앨범별 피드 개수 표시.
+                // 앨범별 피드 개수 표시
                 ...data.albums.builder((value) {
                   return .new(
                     label: value.name,

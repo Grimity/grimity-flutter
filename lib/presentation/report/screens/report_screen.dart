@@ -62,7 +62,7 @@ class ReportScreen extends GdsActionScreen {
             child: Column(
               mainAxisSize: .min,
 
-              // 신고 유형별 선택 항목 표시.
+              // 신고 유형별 선택 항목 표시
               children: ReportType.values.builder((value) {
                 return GdsListItem.radio(
                   label: value.key,
@@ -73,7 +73,7 @@ class ReportScreen extends GdsActionScreen {
             ),
           ),
 
-          // 신고 상세 내용 입력 영역 표시.
+          // 신고 상세 내용 입력 영역 표시
           ReportSection(
             required: false,
             title: '자세한 내용을 알려주세요',

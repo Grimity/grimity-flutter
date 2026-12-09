@@ -37,23 +37,23 @@ class FeedRankingMonthly extends StatelessWidget {
       ),
       children: [
         FeedRankingPeriod(
-          // 한달 앞으로 이동.
+          // 한달 앞으로 이동
           onNext: () {
             date.value = DateTime(date.value.year, date.value.month + 1);
           },
 
-          // 한달 뒤로 이동.
+          // 한달 뒤로 이동
           onPrevious: () {
             date.value = DateTime(date.value.year, date.value.month - 1);
           },
 
-          // 이번 달 이전인지 여부.
+          // 이번 달 이전인지 여부
           canNext: date.value.isBefore(nowMonth),
 
-          // 출시 월 이후인지 여부.
+          // 출시 월 이후인지 여부
           canPrevious: date.value.isAfter(FeedRankingPage.releaseMonth),
 
-          // 선택한 조회 월 표시.
+          // 선택한 조회 월 표시
           child: GdsFilter(
             variant: .text,
             label: date.value.yearMonthLabel,
