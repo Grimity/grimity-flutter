@@ -43,11 +43,6 @@ class FeedDetailArticle extends StatelessWidget {
       key: ValueKey('feed-${data.id}:like-count'),
     );
 
-    final viewCount = context.sharedStateOf(
-      () => data.viewCount.toInt(),
-      key: ValueKey('feed-${data.id}:view-count'),
-    );
-
     final commentCount = context.sharedStateOf(
       () => data.commentCount.toInt(),
       key: ValueKey('feed-${data.id}:comment-count'),
@@ -68,7 +63,7 @@ class FeedDetailArticle extends StatelessWidget {
           title: data.title,
           content: data.content,
           likeCount: likeCount.value,
-          viewCount: viewCount.value,
+          viewCount: data.viewCount.toInt(),
           createdAt: data.createdAt,
           tags: data.tags,
         ),

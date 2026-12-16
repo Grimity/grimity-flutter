@@ -41,11 +41,6 @@ class PostDetailArticle extends StatelessWidget {
       key: ValueKey('feed-${data.id}:like-count'),
     );
 
-    final viewCount = context.sharedStateOf(
-      () => data.viewCount.toInt(),
-      key: ValueKey('feed-${data.id}:view-count'),
-    );
-
     final commentCount = context.sharedStateOf(
       () => data.commentCount.toInt(),
       key: ValueKey('feed-${data.id}:comment-count'),
@@ -60,7 +55,7 @@ class PostDetailArticle extends StatelessWidget {
         // 글 내용 표시
         PostDetailContent(
           data: data,
-          viewCount: viewCount.value,
+          viewCount: data.viewCount.toInt(),
         ),
         const SliverGap(32),
 

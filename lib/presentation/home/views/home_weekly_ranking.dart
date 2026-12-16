@@ -107,18 +107,13 @@ class HomeWeeklyRanking extends StatelessWidget {
       key: ValueKey('feed-${feed.id}:like-count'),
     );
 
-    final viewCount = context.sharedStateOf(
-      () => feed.viewCount.toInt(),
-      key: ValueKey('feed-${feed.id}:view-count'),
-    );
-
     return GdsAlbum(
       rank: index + 1,
       image: feed.thumbnail.toImage(),
       title: feed.title,
       nickname: feed.author.name,
       likeCount: likeCount.value,
-      viewCount: viewCount.value,
+      viewCount: feed.viewCount.toInt(),
       like: isLike.value,
       onTap: () {
         // 피드 상세 페이지로 이동.
