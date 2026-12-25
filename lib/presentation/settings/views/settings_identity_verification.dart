@@ -2,6 +2,7 @@
 // Licensed under the Grimity Source-Available License v1.0.
 // AI/ML training and dataset use are prohibited. See LICENSE.
 
+import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:gds_flutter/gds_flutter.dart';
 import 'package:grimity/api/api.dart';
@@ -76,11 +77,24 @@ class SettingsIdentityVerification extends StatelessWidget {
         context.pop(true);
         GdsToast.show('본인 인증을 완료했어요', status: .positive);
       }
-    } catch (_) {
+    } on DioException catch (error) {
       // 인증 실패한 경우 화면을 닫고 실패 메시지 표시.
       if (context.mounted) {
         context.pop(false);
-        GdsToast.show('본인 인증에 실패했어요', status: .negative);
+
+        final data = error.response?.data;
+        final errorCode = data['errorCode'];
+        final errorMessage = switch (errorCode) {
+          'CI_TAKEN' => '이미 다른 계정에서 본인 인증을 완료했어요',
+          'CI_MISMATCH' => '처음 인증한 본인 명의로 다시 인증해주세요',
+          'CI_NOT_PROVIDED' => '카카오톡 인증은 사용할 수 없어요. 다른 인증 수단을 선택해주세요',
+          'ID_REUSED' => '이미 사용한 인증 정보예요. 다시 인증해주세요',
+          'NOT_VERIFIED' => '본인 인증이 완료되지 않았어요. 다시 시도해주세요',
+          'INCOMPLETE_VERIFIED_CUSTOMER' => '인증 정보가 부족해요. 다른 인증 수단을 선택해주세요',
+          _ => '본인 인증에 실패했어요',
+        };
+
+        GdsToast.show(errorMessage, status: .negative);
       }
     }
   }

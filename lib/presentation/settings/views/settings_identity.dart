@@ -42,11 +42,17 @@ class SettingsIdentity extends StatelessWidget {
               const Gap(24),
 
               // e.g. 2026.03.21
-              _Section(title: '인증 날짜', value: data.birthDate?.replaceAll('-', '.') ?? '-'),
+              _Section(
+                title: '인증 날짜',
+                value: data.verifiedAt?.dateLabel ?? '-',
+              ),
               const Gap(16),
 
               // e.g. 010-12**-56**
-              _Section(title: '휴대폰 번호', value: data.phoneNumber ?? '-'),
+              _Section(
+                title: '휴대폰 번호',
+                value: data.phoneNumber ?? '-',
+              ),
               const Gap(24),
 
               Align(
