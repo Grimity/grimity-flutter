@@ -5,9 +5,12 @@
 import 'package:flutter/widgets.dart';
 import 'package:gds_flutter/gds_flutter.dart';
 import 'package:grimity/app/app_user.dart';
+import 'package:grimity/presentation/settings/views/settings_identity.dart';
+import 'package:grimity/presentation/settings/views/settings_identity_verification.dart';
 import 'package:grimity/presentation/settings/views/settings_nickname.dart';
 import 'package:grimity/presentation/settings/views/settings_profile_url.dart';
 import 'package:grimity/views/show_confirm_alert.dart';
+import 'package:pervice/pervice.dart';
 
 /// 계정 정보 설정과 로그아웃, 회원 탈퇴 항목을 표시하는 설정 페이지.
 class SettingsMyAccount extends StatelessWidget with GdsListDetailPage {
@@ -21,6 +24,8 @@ class SettingsMyAccount extends StatelessWidget with GdsListDetailPage {
 
   @override
   Widget build(BuildContext context) {
+    context.watch(AppUser.profileNotifier);
+
     return Column(
       children: [
         Expanded(
@@ -43,6 +48,21 @@ class SettingsMyAccount extends StatelessWidget with GdsListDetailPage {
                 onTap: () {
                   // 프로필 URL 설정 페이지로 이동.
                   context.push(const SettingsProfileUrl());
+                },
+              ),
+
+              GdsListItem.rightIcon(
+                icon: .chevronRightThick,
+                iconLabel: profile.isVerified ? '인증이 완료되었어요' : '',
+                label: '본인 인증',
+                onTap: () {
+                  if (profile.isVerified) {
+                    // 본인 정보 페이지로 이동.
+                    context.push(const SettingsIdentity());
+                  } else {
+                    // 본인 인증 페이지로 이동.
+                    context.push(const SettingsIdentityVerification());
+                  }
                 },
               ),
 

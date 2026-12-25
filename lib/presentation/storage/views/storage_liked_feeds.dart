@@ -27,6 +27,8 @@ class StorageLikedFeeds extends StatelessWidget with GdsTabView {
           thumbnail: '',
           likeCount: 0,
           viewCount: 0,
+          isAdult: false,
+          isRestricted: false,
           cards: [],
           commentCount: 0,
           createdAt: .now(),

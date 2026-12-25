@@ -31,6 +31,8 @@ class HomeWeeklyRanking extends StatelessWidget {
         thumbnail: '',
         likeCount: 0,
         viewCount: 0,
+        isAdult: false,
+        isRestricted: false,
         isLike: false,
         author: .new(id: '', name: 'Placeholder', url: ''),
       );

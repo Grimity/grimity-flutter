@@ -34,6 +34,7 @@ class _MockInterceptor extends Interceptor {
     'followerCount': 0,
     'followingCount': 0,
     'isVerified': false,
+    'isAdult': false,
   };
 
   /// 가상의 랜덤 토큰을 발급합니다.

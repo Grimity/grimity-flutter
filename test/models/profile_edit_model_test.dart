@@ -24,6 +24,7 @@ void main() {
       followerCount: 0,
       followingCount: 0,
       isVerified: false,
+      isAdult: false,
     );
   });
 

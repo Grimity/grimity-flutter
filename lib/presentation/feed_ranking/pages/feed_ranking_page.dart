@@ -44,6 +44,8 @@ class FeedRankingPage extends StatelessWidget with NavigationView {
         thumbnail: '',
         likeCount: 0,
         viewCount: 0,
+        isAdult: false,
+        isRestricted: false,
         author: .new(id: '', name: 'Placeholder', url: ''),
         isLike: false,
       );

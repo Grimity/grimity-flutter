@@ -27,6 +27,8 @@ class SearchFeeds extends StatelessWidget with GdsTabView {
           thumbnail: '',
           likeCount: 1,
           viewCount: 1,
+          isAdult: false,
+          isRestricted: false,
           cards: [],
           createdAt: .now(),
           content: 'Placeholder',

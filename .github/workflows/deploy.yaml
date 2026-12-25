@@ -106,6 +106,9 @@ jobs:
           build-number: ${{ needs.ready.outputs.BUILD_NUMBER }}
           release-note: ${{ github.event.inputs.RELEASE_NOTE }}
           release-note-language: ko-KR
+          build-extra: >-
+            --dart-define=PORTONE_STORE_ID=${{ vars.PORTONE_STORE_ID }}
+            --dart-define=PORTONE_CHANNEL_KEY=${{ vars.PORTONE_CHANNEL_KEY }}
 
       - name: Artifacts 업로드
         uses: actions/upload-artifact@v4
@@ -135,6 +138,9 @@ jobs:
         with:
           channel: stable
           flutter-version: ${{ vars.FLUTTER_VERSION }}
+
+      - name: CocoaPods 확인
+        run: pod --version
 
       - name: 커스텀 iOS 엔진 설치
         uses: robinraju/release-downloader@v1.12
@@ -172,6 +178,8 @@ jobs:
             --local-engine-src-path="${{ github.workspace }}/.ios-engine/engine/src"
             --local-engine=ios_release
             --local-engine-host=host_release_arm64
+            --dart-define=PORTONE_STORE_ID=${{ vars.PORTONE_STORE_ID }}
+            --dart-define=PORTONE_CHANNEL_KEY=${{ vars.PORTONE_CHANNEL_KEY }}
 
       - name: Artifacts 업로드
         uses: actions/upload-artifact@v4
