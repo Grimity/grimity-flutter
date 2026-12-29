@@ -6,6 +6,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:gds_flutter/gds_flutter.dart';
 import 'package:grimity/api/api.dart';
+import 'package:grimity/extensions/dio_exception.dart';
 import 'package:grimity/presentation/sign_up/views/sign_up_view.dart';
 import 'package:grimity/presentation/sign_up/views/sign_up_url_view.dart';
 import 'package:grimity/presentation/sign_up/widgets/sign_up_terms_agreement.dart';
@@ -42,7 +43,7 @@ class SignUpNicknameView extends SignUpView {
 
       return SignUpUrlView(nickname.trim());
     } on DioException catch (error) {
-      errorMessage = switch (error.response?.statusCode) {
+      errorMessage = switch (error.statusCode) {
         // 유효성 검사에서 실패했을 경우.
         400 => '올바른 닉네임 형태를 입력해주세요',
 

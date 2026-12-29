@@ -8,6 +8,7 @@ import 'package:grimity/api/api.dart';
 import 'package:grimity/app/app_secure_storage.dart';
 import 'package:grimity/app/app_user.dart';
 import 'package:grimity/app/app_device.dart';
+import 'package:grimity/extensions/dio_exception.dart';
 
 /// API 요청의 인증 헤더와 토큰 갱신을 처리하는 앱 공통 인터셉터.
 class AuthInterceptor extends Interceptor {
@@ -56,7 +57,7 @@ class AuthInterceptor extends Interceptor {
     final options = err.requestOptions;
 
     // 인증 오류가 아니면 그대로 에러 전달.
-    if (err.response?.statusCode != 401) {
+    if (err.statusCode != 401) {
       return handler.next(err);
     }
 

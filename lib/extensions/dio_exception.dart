@@ -15,4 +15,7 @@ extension DioExceptionExtension on DioException {
 
   /// 서버가 명시적으로 지정한 오류 코드.
   String? get errorCode => json['errorCode'];
+
+  /// 서버 응답의 HTTP 상태 코드.
+  int? get statusCode => response?.statusCode;
 }

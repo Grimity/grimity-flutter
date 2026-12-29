@@ -9,6 +9,7 @@ import 'package:gds_flutter/gds_flutter.dart';
 import 'package:grimity/api/api.dart';
 import 'package:grimity/app/app_oauth.dart';
 import 'package:grimity/app/app_user.dart';
+import 'package:grimity/extensions/dio_exception.dart';
 import 'package:grimity/presentation/sign_in/widgets/sign_in_body.dart';
 import 'package:grimity/presentation/sign_in/widgets/sign_in_gradient.dart';
 import 'package:grimity/presentation/sign_up/pages/sign_up_page.dart';
@@ -35,11 +36,11 @@ class _SignInPageState extends State<SignInPage> {
       if (!mounted) return;
 
       // 미가입의 경우 회원가입 페이지로 이동.
-      if (error.response?.statusCode == 404) {
+      if (error.statusCode == 404) {
         return context.push(SignUpPage(provider: provider, accessToken: accesssToken));
       }
 
-      final errorMessage = switch (error.response?.statusCode) {
+      final errorMessage = switch (error.statusCode) {
         // 유효성 검사에 실패했을 경우.
         400 => '유효성 검사에 실패했어요',
 

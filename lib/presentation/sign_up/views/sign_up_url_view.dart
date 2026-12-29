@@ -6,6 +6,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:gds_flutter/gds_flutter.dart';
 import 'package:grimity/app/app_user.dart';
+import 'package:grimity/extensions/dio_exception.dart';
 import 'package:grimity/presentation/sign_up/pages/sign_up_page.dart';
 import 'package:grimity/presentation/sign_up/views/sign_up_view.dart';
 import 'package:grimity/presentation/sign_up/views/sign_up_welcome_view.dart';
@@ -45,7 +46,7 @@ class SignUpUrlView extends SignUpView {
 
       return SignUpWelcomeView();
     } on DioException catch (error) {
-      errorMessage = switch (error.response?.statusCode) {
+      errorMessage = switch (error.statusCode) {
         // 유효성 검사에 실패했을 경우.
         400 => '올바른 프로필 URL 형태를 입력해주세요',
 

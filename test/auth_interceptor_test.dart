@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:grimity/api/api.dart';
 import 'package:grimity/app/app_secure_storage.dart';
 import 'package:grimity/app/app_user.dart';
+import 'package:grimity/extensions/dio_exception.dart';
 import 'package:grimity/network/auth_interceptor.dart';
 
 class _MockInterceptor extends Interceptor {
@@ -203,7 +204,7 @@ void main() {
     interceptor.ensureExpireRefreshToken();
 
     final unauthorized = isA<DioException>().having(
-      (error) => error.response?.statusCode,
+      (error) => error.statusCode,
       'statusCode',
       401,
     );

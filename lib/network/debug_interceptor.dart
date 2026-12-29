@@ -4,6 +4,7 @@
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:grimity/extensions/dio_exception.dart';
 
 /// 디버그 모드에서 HTTP 요청과 응답, 오류를 간단히 출력하는 인터셉터.
 class DebugInterceptor extends Interceptor {
@@ -63,7 +64,7 @@ class DebugInterceptor extends Interceptor {
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
     if (kDebugMode && response) {
-      final statusCode = err.response?.statusCode;
+      final statusCode = err.statusCode;
       final errorName = err.type.name;
       final uri = err.requestOptions.uri;
 
