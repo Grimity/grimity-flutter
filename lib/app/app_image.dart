@@ -9,10 +9,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:gds_flutter/gds_flutter.dart';
 import 'package:grimity/api/api.dart';
-import 'package:photo_manager/photo_manager.dart';
+import 'package:image_size_getter/image_size_getter.dart';
 import 'package:photo_manager_image_provider/photo_manager_image_provider.dart';
 
-/// 업로드한 이미지의 저장 경로와 URL을 담는 레코드.
+/// 업로드한 이미지의 저장 경로와 URL.
 typedef ImageUploadResult = ({
   String url,
   String name,
@@ -22,20 +22,10 @@ typedef ImageUploadResult = ({
 abstract class AppImage {
   static final _dio = Dio();
 
-  /// 기기 사진을 WebP로 업로드하고 입력 순서대로 이미지 경로와 URL을 반환합니다.
-  static Future<List<ImageUploadUrlResponse>> upload(
-    List<AssetEntity> assets,
-    ImageType type,
-  ) async {
-    if (assets.isEmpty) {
-      return [];
-    }
-
-    final images = <({Uint8List bytes, GetImageUploadUrlRequest request})>[];
-
-    // 실제 업로드할 WebP 파일로 변환한 뒤 크기 확인.
-    for (final asset in assets) {
-      final file = await asset.file;
+  /// 기기 사진이나 크롭 이미지의 해상도를 유지하면서 WebP로 압축한 바이트를 반환합니다.
+  static Future<Uint8List> _compress(ImageProvider image) async {
+    if (image is AssetEntityImageProvider) {
+      final file = await image.entity.file;
       if (file == null) {
         throw StateError('이미지 파일을 읽을 수 없습니다.');
       }
@@ -43,28 +33,56 @@ abstract class AppImage {
       final bytes = await FlutterImageCompress.compressWithFile(
         file.path,
         format: .webp,
-        quality: 95,
-        minWidth: asset.orientatedWidth,
-        minHeight: asset.orientatedHeight,
+        quality: 100,
+        minWidth: 0x7fffffff,
+        minHeight: 0x7fffffff,
       );
 
       if (bytes == null) {
         throw StateError('이미지를 WebP로 변환할 수 없습니다.');
       }
 
-      final image = await decodeImageFromList(bytes);
+      return bytes;
+    }
+
+    if (image is MemoryImage) {
+      return FlutterImageCompress.compressWithList(
+        image.bytes,
+        format: .webp,
+        quality: 100,
+        minWidth: 0x7fffffff,
+        minHeight: 0x7fffffff,
+      );
+    }
+
+    throw UnsupportedError('지원하지 않는 이미지 형식입니다: ${image.runtimeType}');
+  }
+
+  /// 기기 사진과 크롭 이미지를 WebP로 업로드하고 입력 순서대로 결과를 반환합니다.
+  static Future<List<ImageUploadUrlResponse>> upload(
+    List<ImageProvider> providers,
+    ImageType type,
+  ) async {
+    if (providers.isEmpty) {
+      return [];
+    }
+
+    final images = <({Uint8List bytes, GetImageUploadUrlRequest request})>[];
+
+    // 실제 업로드할 WebP 파일로 변환한 뒤 크기 확인.
+    for (final provider in providers) {
+      final bytes = await _compress(provider);
+      final size = ImageSizeGetter.getSizeResult(MemoryInput(bytes)).size;
+
       images.add((
         bytes: bytes,
         request: .new(
           type: type,
           ext: .webp,
-          width: image.width,
-          height: image.height,
-          fileName: asset.title,
+          width: size.width,
+          height: size.height,
         ),
       ));
-
-      image.dispose();
     }
 
     final service = PostImagesGetUploadUrls(
@@ -72,6 +90,11 @@ abstract class AppImage {
     );
 
     final urls = await service.request();
+
+    // 부분 업로드를 방지하기 위해 응답된 URL 개수 확인.
+    if (urls.length != images.length) {
+      throw StateError('업로드 URL 개수가 이미지 개수와 일치하지 않습니다.');
+    }
 
     // 발급된 URL에 인증 헤더 없이 이미지 바이트 업로드.
     for (var index = 0; index < images.length; index++) {
@@ -98,15 +121,24 @@ abstract class AppImage {
     List<ImageProvider> images,
     ImageType type,
   ) async {
-    final others = images.whereType<ResponsiveImage>().toList();
-    final assets = images.whereType<AssetEntityImageProvider>().toList();
-    final entities = assets.builder((e) => e.entity);
-    final responses = await upload(entities, type);
+    final imagesToUpload = images.where((image) => image is! ResponsiveImage).toList();
+    final uploadedImages = await upload(imagesToUpload, type);
+    var index = 0;
 
-    return [
-      ...others.builder((e) => (url: e.url, name: e.name)),
-      ...responses.builder((e) => (url: e.imageUrl, name: e.imageName)),
-    ];
+    return images.builder((image) {
+      if (image is ResponsiveImage) {
+        return (
+          url: image.url,
+          name: image.name,
+        );
+      }
+
+      final response = uploadedImages[index++];
+      return (
+        url: response.imageUrl,
+        name: response.imageName,
+      );
+    });
   }
 }
 

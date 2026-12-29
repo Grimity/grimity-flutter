@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:gds_flutter/gds_flutter.dart';
 import 'package:grimity/api/api.dart';
 import 'package:grimity/app/app_image.dart';
+import 'package:grimity/app/app_user.dart';
 import 'package:grimity/presentation/profile_edit/models/profile_edit_model.dart';
 import 'package:grimity/presentation/profile_edit/widgets/profile_edit_avatar.dart';
 import 'package:grimity/presentation/profile_edit/widgets/profile_edit_banner.dart';
@@ -120,10 +121,12 @@ class ProfileEditScreen extends GdsEditorScreen {
     );
 
     await service.request();
+    await AppUser.refresh();
 
     // 프로필 편집 화면을 닫고 수정 완료 메시지 표시.
     if (context.mounted) {
       context.pop(true);
+
       GdsToast.show('프로필 수정이 완료되었어요', status: .positive);
     }
   }

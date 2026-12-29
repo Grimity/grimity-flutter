@@ -37,6 +37,7 @@ dependencies:
   flutter_cache_manager: ^3.5.0
   portone_flutter: ^1.2.0
   uuid: ^4.6.0
+  image_size_getter: ^2.4.1
 
   # Firebase
   firebase_core: ^5.0.0
