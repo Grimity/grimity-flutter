@@ -163,6 +163,8 @@ class FeedUploadPage extends StatelessWidget {
               tags: model.tags,
               thumbnail: cards[thumbnailIndex],
               albumId: model.album?.id,
+              isPublic: true,
+              isAdult: false,
             ),
           );
 
@@ -185,6 +187,8 @@ class FeedUploadPage extends StatelessWidget {
               tags: model.tags,
               thumbnail: cards[thumbnailIndex],
               albumId: model.album?.id,
+              isPublic: true,
+              isAdult: false,
             ),
           );
 
