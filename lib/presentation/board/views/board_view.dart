@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:gds_flutter/gds_flutter.dart';
 import 'package:grimity/api/api.dart';
 import 'package:grimity/extensions/model/posts_response.dart';
-import 'package:grimity/extensions/scroll_controller_extension.dart';
+import 'package:grimity/extensions/scroll_controller.dart';
 import 'package:grimity/util/post_service.dart';
 import 'package:grimity/widgets/sliver_posts.dart';
 import 'package:grimity/widgets/sliver_post_navigation.dart';

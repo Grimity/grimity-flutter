@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import 'package:gds_flutter/gds_flutter.dart';
 import 'package:grimity/api/api.dart';
 import 'package:grimity/app/app_user.dart';
+import 'package:grimity/extensions/dio_exception.dart';
 import 'package:pervice/pervice.dart';
 import 'package:portone_flutter/v2/model/request/identity_verification_request.dart';
 import 'package:portone_flutter/v2/model/response/identity_verification_response.dart';
@@ -59,7 +60,7 @@ class SettingsIdentityVerification extends StatelessWidget {
   ) async {
     // 오류 코드가 있는 경우.
     if (response.code != null) {
-      GdsToast.show('본인 인증에 실패했어요', status: .negative);
+      context.pop(false);
 
       // 서버에 검증 요청하지 않고 예외를 발생시키기.
       throw Exception(response.code);
@@ -75,6 +76,7 @@ class SettingsIdentityVerification extends StatelessWidget {
       // 인증 완료 후 화면을 닫고 완료 메시지 표시.
       if (context.mounted) {
         context.pop(true);
+
         GdsToast.show('본인 인증을 완료했어요', status: .positive);
       }
     } on DioException catch (error) {
@@ -82,9 +84,7 @@ class SettingsIdentityVerification extends StatelessWidget {
       if (context.mounted) {
         context.pop(false);
 
-        final data = error.response?.data;
-        final errorCode = data['errorCode'];
-        final errorMessage = switch (errorCode) {
+        final errorMessage = switch (error.errorCode) {
           'CI_TAKEN' => '이미 다른 계정에서 본인 인증을 완료했어요',
           'CI_MISMATCH' => '처음 인증한 본인 명의로 다시 인증해주세요',
           'CI_NOT_PROVIDED' => '카카오톡 인증은 사용할 수 없어요. 다른 인증 수단을 선택해주세요',

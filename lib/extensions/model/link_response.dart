@@ -4,7 +4,7 @@
 
 import 'package:gds_flutter/gds_flutter.dart';
 import 'package:grimity/api/api.dart';
-import 'package:grimity/extensions/string_extension.dart';
+import 'package:grimity/extensions/string.dart';
 
 /// [LinkResponse]에 대한 유틸리티 확장.
 extension LinkResponseExtension on LinkResponse {
@@ -21,6 +21,6 @@ extension LinkResponseExtension on LinkResponse {
 
   /// 이메일 주소에는 mailto 스킴을 적용하고, 일반 링크는 URI로 변환합니다.
   Uri get uri {
-    return link.isEmail ? Uri(scheme: 'mailto', path: link) : Uri.parse(link);
+    return link.isEmail ? Uri(scheme: 'mailto', path: link) : .parse(link);
   }
 }

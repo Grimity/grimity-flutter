@@ -5,7 +5,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:gds_flutter/gds_flutter.dart';
 import 'package:grimity/api/api.dart';
-import 'package:grimity/extensions/string_extension.dart';
+import 'package:grimity/extensions/string.dart';
 import 'package:grimity/presentation/chat/pages/chat_page.dart';
 import 'package:grimity/presentation/chat_new/widgets/new_chat_empty_state.dart';
 import 'package:grimity/presentation/chat_new/widgets/new_chat_search_bar.dart';

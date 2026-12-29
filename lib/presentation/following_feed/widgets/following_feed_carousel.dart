@@ -4,7 +4,7 @@
 
 import 'package:flutter/widgets.dart';
 import 'package:gds_flutter/gds_flutter.dart';
-import 'package:grimity/extensions/page_controller_extension.dart';
+import 'package:grimity/extensions/page_controller.dart';
 import 'package:pervice/pervice.dart';
 
 /// 팔로잉 피드에 첨부된 이미지를 표시하며 좌우로 넘겨 볼 수 있는 위젯.

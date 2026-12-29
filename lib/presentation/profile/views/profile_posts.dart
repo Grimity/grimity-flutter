@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:gds_flutter/gds_flutter.dart';
 import 'package:grimity/api/api.dart';
 import 'package:grimity/extensions/model/user_profile_response.dart';
-import 'package:grimity/extensions/scroll_controller_extension.dart';
+import 'package:grimity/extensions/scroll_controller.dart';
 import 'package:grimity/presentation/post_upload/pages/post_upload_page.dart';
 import 'package:grimity/presentation/profile/widgets/profile_content_toolbar.dart';
 import 'package:grimity/widgets/sliver_column.dart';

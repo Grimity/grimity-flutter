@@ -7,7 +7,7 @@ import 'package:gds_flutter/gds_flutter.dart';
 import 'package:grimity/api/api.dart';
 import 'package:grimity/app/app_image.dart';
 import 'package:grimity/app/app_user.dart';
-import 'package:grimity/extensions/string_extension.dart';
+import 'package:grimity/extensions/string.dart';
 import 'package:grimity/presentation/chat/models/chat_model.dart';
 import 'package:grimity/presentation/chat/services/chat_service.dart';
 import 'package:grimity/presentation/gallery/pages/gallery_page.dart';
