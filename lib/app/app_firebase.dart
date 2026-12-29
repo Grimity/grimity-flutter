@@ -8,6 +8,7 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
+import 'package:gds_flutter/gds_flutter.dart';
 
 /// 플랫폼별 Firebase 설정과 오류, 분석 수집 초기화를 관리합니다.
 class AppFirebase {
@@ -36,7 +37,8 @@ class AppFirebase {
 
     // Flutter 밖에서 처리되지 않은 비동기 오류 기록.
     PlatformDispatcher.instance.onError = (error, stack) {
-      crashlytics.recordError(error, stack, fatal: true);
+      GdsToast.show('알 수 없는 에러가 발생했어요', status: .negative);
+      crashlytics.recordError(error, stack);
       return true;
     };
 
