@@ -14,6 +14,9 @@ import 'package:grimity/presentation/feed_upload/views/show_feed_upload_no_album
 import 'package:grimity/presentation/feed_upload/widgets/feed_upload_images.dart';
 import 'package:grimity/presentation/feed_upload/widgets/feed_upload_image_picker.dart';
 import 'package:grimity/presentation/feed_upload/widgets/feed_upload_section.dart';
+import 'package:grimity/presentation/settings/views/settings_identity_verification.dart';
+import 'package:grimity/views/show_confirm_alert.dart';
+import 'package:grimity/views/show_notice_alert.dart';
 import 'package:grimity/widgets/app_exit_scope.dart';
 import 'package:grimity/widgets/app_loading_popup.dart';
 import 'package:pervice/pervice.dart';
@@ -137,6 +140,63 @@ class FeedUploadPage extends StatelessWidget {
                   ),
                 ),
               ),
+
+              // 공개 범위 옵션 표시
+              FeedUploadSection(
+                title: '공개',
+                child: Row(
+                  spacing: 16,
+                  children: [
+                    // 전체 공개
+                    GdsControl.label(
+                      label: '전체 공개',
+                      onTap: () => model.value = model.value.copyWith(isPublic: true),
+                      control: GdsRadio(value: model.value.isPublic),
+                    ),
+
+                    // 비공개
+                    GdsControl.label(
+                      label: '비공개',
+                      onTap: () => model.value = model.value.copyWith(isPublic: false),
+                      control: GdsRadio(value: !model.value.isPublic),
+                    ),
+                  ],
+                ),
+              ),
+
+              // 성인 여부 옵션 표시
+              FeedUploadSection(
+                title: '성인',
+                child: GdsControl.label(
+                  label: '19세 이상만 볼 수 있어요',
+                  onTap: () async {
+                    if (profile.isVerified) {
+                      if (profile.isAdult) {
+                        model.value = model.value.copyWith(isAdult: !model.value.isAdult);
+                      } else {
+                        showNoticeAlert(
+                          context,
+                          title: '19금 그림을 올릴 수 없어요',
+                          description: '본인 인증한 생년월일을 기준으로 19세 이상만 올릴 수 있어요.',
+                        );
+                      }
+                    } else {
+                      final isConfirmed = await showConfirmAlert(
+                        context,
+                        label: '인증하기',
+                        title: '본인 인증을 진행하시겠어요?',
+                        description: '19금 그림은 본인 인증 후 올릴 수 있어요.',
+                      );
+
+                      // 사용자가 동의했을 경우, 본인 인증 페이지로 이동.
+                      if (isConfirmed == true && context.mounted) {
+                        context.push(const SettingsIdentityVerification());
+                      }
+                    }
+                  },
+                  control: GdsCheckBox(size: .md, value: model.value.isAdult),
+                ),
+              ),
             ],
           ),
         ),
@@ -163,8 +223,8 @@ class FeedUploadPage extends StatelessWidget {
               tags: model.tags,
               thumbnail: cards[thumbnailIndex],
               albumId: model.album?.id,
-              isPublic: initialFeed!.isPublic,
-              isAdult: initialFeed!.isAdult,
+              isPublic: model.isPublic,
+              isAdult: model.isAdult,
             ),
           );
 
@@ -187,8 +247,8 @@ class FeedUploadPage extends StatelessWidget {
               tags: model.tags,
               thumbnail: cards[thumbnailIndex],
               albumId: model.album?.id,
-              isPublic: true,
-              isAdult: false,
+              isPublic: model.isPublic,
+              isAdult: model.isAdult,
             ),
           );
 

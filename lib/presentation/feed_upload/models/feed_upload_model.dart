@@ -15,6 +15,8 @@ class FeedUploadModel({
   required final String content,
   required final List<String> tags,
   required final AlbumBaseResponse? album,
+  required final bool isPublic,
+  required final bool isAdult,
   required final FeedUploadModel? parent,
 }) {
   factory from(FeedDetailResponse? data) {
@@ -25,6 +27,8 @@ class FeedUploadModel({
       content: data?.content ?? '',
       tags: data?.tags ?? [],
       album: data?.album,
+      isPublic: data?.isPublic ?? true,
+      isAdult: data?.isAdult ?? false,
       parent: null,
     );
 
@@ -46,7 +50,9 @@ class FeedUploadModel({
         other.title != title ||
         other.content != content ||
         !listEquals(other.tags, tags) ||
-        other.album?.id != album?.id;
+        other.album?.id != album?.id ||
+        other.isPublic != isPublic ||
+        other.isAdult != isAdult;
   }
 
   /// 지정한 값을 반영한 새 모델을 반환합니다.
@@ -57,6 +63,8 @@ class FeedUploadModel({
     String? content,
     List<String>? tags,
     AlbumBaseResponse? album,
+    bool? isPublic,
+    bool? isAdult,
     FeedUploadModel? parent,
   }) {
     return .new(
@@ -66,6 +74,8 @@ class FeedUploadModel({
       content: content ?? this.content,
       tags: tags ?? this.tags,
       album: album ?? this.album,
+      isPublic: isPublic ?? this.isPublic,
+      isAdult: isAdult ?? this.isAdult,
       parent: parent ?? this.parent,
     );
   }
