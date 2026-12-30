@@ -71,7 +71,7 @@ class SettingsIdentityVerification extends StatelessWidget {
         request: .new(identityVerificationId: request.identityVerificationId),
       ).request();
 
-      AppUser.refresh();
+      await AppUser.refresh();
 
       // 인증 완료 후 화면을 닫고 완료 메시지 표시.
       if (context.mounted) {

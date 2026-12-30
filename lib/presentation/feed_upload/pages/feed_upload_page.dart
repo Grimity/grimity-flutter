@@ -190,7 +190,14 @@ class FeedUploadPage extends StatelessWidget {
 
                       // 사용자가 동의했을 경우, 본인 인증 페이지로 이동.
                       if (isConfirmed == true && context.mounted) {
-                        context.push(const SettingsIdentityVerification());
+                        final isSuccess = await context.push(
+                          const SettingsIdentityVerification(),
+                        );
+
+                        // 본인 인증을 통해 성인으로 확인된 경우, 19금 옵션 활성화.
+                        if (isSuccess == true && profile.isAdult) {
+                          model.value = model.value.copyWith(isAdult: true);
+                        }
                       }
                     }
                   },
