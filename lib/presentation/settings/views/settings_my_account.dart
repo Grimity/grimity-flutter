@@ -94,6 +94,11 @@ class SettingsMyAccount extends StatelessWidget with GdsListDetailPage {
               // 사용자가 계정 탈퇴를 동의했을 경우.
               if (isConfirmed == true) {
                 await AppUser.delete();
+
+                // 계정 탈퇴가 완료되면 첫 화면으로 돌아가기.
+                if (context.mounted) {
+                  context.popUntilFirst();
+                }
               }
             },
           ),
