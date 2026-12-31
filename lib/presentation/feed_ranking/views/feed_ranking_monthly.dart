@@ -77,7 +77,7 @@ class FeedRankingMonthly extends StatelessWidget {
               itemBuilder: (context, index) {
                 final feed = feeds[index];
 
-                return (
+                return .new(
                   id: feed.id,
                   thumbnail: feed.thumbnail,
                   title: feed.title,
@@ -85,6 +85,7 @@ class FeedRankingMonthly extends StatelessWidget {
                   likeCount: feed.likeCount.toInt(),
                   viewCount: feed.viewCount.toInt(),
                   isLike: feed.isLike,
+                  isRestricted: feed.isRestricted,
                 );
               },
             );

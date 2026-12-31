@@ -13,10 +13,12 @@ class FeedDetailImages extends StatelessWidget {
     super.key,
     required this.imageUrls,
     required this.isMine,
+    required this.isRestricted,
   });
 
   final List<String> imageUrls;
   final bool isMine;
+  final bool isRestricted;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +27,7 @@ class FeedDetailImages extends StatelessWidget {
       itemCount: imageUrls.length,
       itemBuilder: (context, index) {
         return GdsGesture(
+          enabled: !isRestricted,
           onTap: () {
             // 이미지 뷰어 페이지로 이동.
             context.push(
@@ -35,7 +38,9 @@ class FeedDetailImages extends StatelessWidget {
               ),
             );
           },
-          child: GdsImage(provider: imageUrls[index].toImage()),
+          child: GdsImage(
+            provider: imageUrls[index].toImage(),
+          ),
         );
       },
     );

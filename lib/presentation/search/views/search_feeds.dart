@@ -95,7 +95,7 @@ class SearchFeeds extends StatelessWidget with GdsTabView {
                 itemBuilder: (context, index) {
                   final feed = feeds[index];
 
-                  return (
+                  return .new(
                     id: feed.id,
                     thumbnail: feed.thumbnail,
                     title: feed.title,
@@ -103,6 +103,7 @@ class SearchFeeds extends StatelessWidget with GdsTabView {
                     likeCount: feed.likeCount.toInt(),
                     viewCount: feed.viewCount.toInt(),
                     isLike: feed.isLike,
+                    isRestricted: feed.isRestricted,
                   );
                 },
               ),

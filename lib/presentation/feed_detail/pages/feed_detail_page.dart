@@ -2,9 +2,12 @@
 // Licensed under the Grimity Source-Available License v1.0.
 // AI/ML training and dataset use are prohibited. See LICENSE.
 
+import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:gds_flutter/gds_flutter.dart';
 import 'package:grimity/api/api.dart';
+import 'package:grimity/app/app_user.dart';
+import 'package:grimity/extensions/dio_exception.dart';
 import 'package:grimity/presentation/feed_detail/views/feed_detail_article.dart';
 import 'package:grimity/presentation/feed_detail/views/feed_detail_latest_feeds.dart';
 import 'package:grimity/presentation/feed_detail/views/feed_detail_author.dart';
@@ -12,6 +15,9 @@ import 'package:grimity/presentation/feed_detail/widgets/feed_detail_input_bar.d
 import 'package:grimity/presentation/feed_upload/pages/feed_upload_page.dart';
 import 'package:grimity/presentation/profile/pages/profile_page.dart';
 import 'package:grimity/presentation/report/screens/report_screen.dart';
+import 'package:grimity/presentation/settings/views/settings_identity_verification.dart';
+import 'package:grimity/views/show_confirm_alert.dart';
+import 'package:grimity/views/show_notice_alert.dart';
 import 'package:grimity/views/show_share_modal.dart';
 import 'package:grimity/widgets/app_sidebar.dart';
 import 'package:grimity/widgets/app_top_navigation.dart';
@@ -45,16 +51,18 @@ class FeedDetailPage extends StatelessWidget {
       appBar: AppTopNavigation.title(),
       drawer: const AppSidebar(),
       body: detailService.page(
-        loaded: (data) {
-          context.onInitState(() {
-            // 피드 조회수 집계.
-            PutFeedsByIdView(id: id).request();
+        failed: (error, stackTrace) {
+          if (error is DioException && error.statusCode == 404) {
+            return const GdsEmptyState(
+              illust: .warning,
+              title: '비공개로 바뀌었거나 삭제된 그림이에요',
+            );
+          }
 
-            // 차단된 작성자의 피드인 경우.
-            if (data.author.isBlocked) {
-              GdsToast.show('차단된 계정이에요', status: .negative);
-            }
-          });
+          return null;
+        },
+        loaded: (data) {
+          context.onInitState(() => onLoaded(context, detailService));
 
           return Column(
             children: [
@@ -92,15 +100,69 @@ class FeedDetailPage extends StatelessWidget {
               ),
 
               // 댓글 작성 입력창 표시
-              FeedDetailInputBar(
-                id: id,
-                service: commentService,
-              ),
+              if (!data.isRestricted) ...[
+                FeedDetailInputBar(
+                  id: id,
+                  service: commentService,
+                ),
+              ],
             ],
           );
         },
       ),
     );
+  }
+
+  /// 피드 조회 완료 시 조회수를 집계하고 필요한 안내를 표시합니다.
+  static void onLoaded(
+    BuildContext context,
+    GetFeedsById service,
+  ) async {
+    final data = service.data;
+
+    // 피드 조회수 집계.
+    PutFeedsByIdView(id: data.id).request();
+
+    // 차단된 작성자의 피드인 경우.
+    if (data.author.isBlocked) {
+      GdsToast.show('차단된 계정이에요', status: .negative);
+    }
+
+    // 접근이 제한된 그림은 인증 상태에 따라 안내.
+    if (data.isRestricted) {
+      await WidgetsBinding.instance.endOfFrame;
+      if (!context.mounted) return;
+
+      // 이미 사용자가 본인 인증을 했을 경우.
+      if (profile.isVerified) {
+        showNoticeAlert(
+          context,
+          title: '19세 이상만 볼 수 있는 그림이에요',
+          description: profile.isAdult
+              ? '웹사이트 설정에서 19금 그림 표시를 켜주세요.' //
+              : '본인 인증한 생년월일 기준으로 아직 볼 수 없어요.',
+        );
+      } else {
+        final isConfirmed = await showConfirmAlert(
+          context,
+          label: '본인 인증하기',
+          title: '19세 이상만 볼 수 있는 그림이에요',
+          description: '본인 인증을 통해 성인 여부를 확인해주세요.',
+        );
+
+        // 사용자가 동의했을 경우, 본인 인증 페이지로 이동.
+        if (isConfirmed == true && context.mounted) {
+          final isSuccess = await context.push(
+            const SettingsIdentityVerification(),
+          );
+
+          // 열람 제한 여부를 다시 확인하기 위해 새로고침.
+          if (isSuccess == true && context.mounted) {
+            context.pushReplacement(FeedDetailPage(id: data.id));
+          }
+        }
+      }
+    }
   }
 
   /// 선택한 항목으로 피드 상세의 메뉴를 엽니다.

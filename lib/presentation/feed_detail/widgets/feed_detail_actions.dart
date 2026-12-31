@@ -38,15 +38,17 @@ class FeedDetailActions extends StatelessWidget {
             spacing: 12,
             children: [
               // 좋아요 버튼 표시
-              GdsButton.text(
-                type: .borderless,
-                size: .lg,
-                variant: .assistive,
-                label: likeCount.value.compact,
-                leadingIcon: isLike.value ? .heartFill : .heart,
-                iconColor: isLike.value ? .statusNotification : null,
-                onTap: () => onLike(context),
-              ),
+              if (!data.isRestricted) ...[
+                GdsButton.text(
+                  type: .borderless,
+                  size: .lg,
+                  variant: .assistive,
+                  label: likeCount.value.compact,
+                  leadingIcon: isLike.value ? .heartFill : .heart,
+                  iconColor: isLike.value ? .statusNotification : null,
+                  onTap: () => onLike(context),
+                ),
+              ],
 
               // 댓글 개수 표시
               GdsButton.text(

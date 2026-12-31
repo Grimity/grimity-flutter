@@ -56,5 +56,15 @@ void main() {
     final updated = model.copyWith(title: '수정한 제목');
     expect(updated.canSubmit, isTrue);
     expect(updated.copyWith(title: model.title).canSubmit, isFalse);
+
+    // 공개 범위만 변경하거나 원래대로 되돌린 경우.
+    final privateFeed = model.copyWith(isPublic: false);
+    expect(privateFeed.canSubmit, isTrue);
+    expect(privateFeed.copyWith(isPublic: true).canSubmit, isFalse);
+
+    // 19금 설정만 변경하거나 원래대로 되돌린 경우.
+    final adultFeed = model.copyWith(isAdult: true);
+    expect(adultFeed.canSubmit, isTrue);
+    expect(adultFeed.copyWith(isAdult: false).canSubmit, isFalse);
   });
 }

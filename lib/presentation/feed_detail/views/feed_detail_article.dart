@@ -55,8 +55,24 @@ class FeedDetailArticle extends StatelessWidget {
         const SliverGap(8),
 
         // 피드 이미지 목록 표시
-        FeedDetailImages(imageUrls: data.cards, isMine: data.isMine),
+        FeedDetailImages(
+          imageUrls: data.cards,
+          isMine: data.isMine,
+          isRestricted: data.isRestricted,
+        ),
         const SliverGap(20),
+
+        // 안내 팝업을 닫은 후에도 열람 제한 상태 표시
+        if (data.isRestricted) ...[
+          SliverToBoxAdapter(
+            child: GdsText(
+              '19세 이상만 볼 수 있는 그림이에요',
+              color: .textGrayNormal,
+              style: .body1R,
+            ),
+          ),
+          const SliverGap(12),
+        ],
 
         // 피드 내용 표시
         FeedDetailContent(
@@ -79,12 +95,14 @@ class FeedDetailArticle extends StatelessWidget {
         const SliverGap(32),
 
         // 댓글과 대댓글 목록 표시
-        FeedDetailComments(
-          id: id,
-          authorId: data.author.id,
-          commentService: commentService,
-        ),
-        const SliverGap(20),
+        if (!data.isRestricted) ...[
+          FeedDetailComments(
+            id: id,
+            authorId: data.author.id,
+            commentService: commentService,
+          ),
+          const SliverGap(20),
+        ],
 
         // 구분선 표시
         SliverToBoxAdapter(

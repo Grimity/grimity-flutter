@@ -116,20 +116,22 @@ class HomeWeeklyRanking extends StatelessWidget {
       nickname: feed.author.name,
       likeCount: likeCount.value,
       viewCount: feed.viewCount.toInt(),
-      like: isLike.value,
+      like: feed.isRestricted ? null : isLike.value,
       onTap: () {
         // 피드 상세 페이지로 이동.
         context.push(FeedDetailPage(id: feed.id));
       },
-      onLike: (value) {
-        AppUseCase.likeFeed(
-          context,
-          id: feed.id,
-          value: value,
-          isLike: isLike,
-          likeCount: likeCount,
-        );
-      },
+      onLike: feed.isRestricted
+          ? null
+          : (value) {
+              AppUseCase.likeFeed(
+                context,
+                id: feed.id,
+                value: value,
+                isLike: isLike,
+                likeCount: likeCount,
+              );
+            },
     );
   }
 }

@@ -147,15 +147,18 @@ class FollowingFeeds extends StatelessWidget {
                     tablet: .title2,
                   ),
                 ),
-                const Gap(12),
 
                 // 본문 표시
-                GdsExpandableText(
-                  feed.content,
-                  color: .textGrayBold,
-                  style: .body1R,
-                  maxLines: 3,
-                ),
+                if (feed.content.isNotEmpty) ...[
+                  const Gap(12),
+
+                  GdsExpandableText(
+                    feed.content,
+                    color: .textGrayBold,
+                    style: .body1R,
+                    maxLines: 3,
+                  ),
+                ],
                 const Gap(20),
 
                 // 이미지 표시
@@ -172,23 +175,25 @@ class FollowingFeeds extends StatelessWidget {
                   spacing: 8,
                   children: [
                     // 좋아요 버튼 표시
-                    GdsButton.text(
-                      type: .borderless,
-                      size: .lg,
-                      variant: .assistive,
-                      label: likeCount.value.compact,
-                      leadingIcon: isLike.value ? .heartFill : .heart,
-                      iconColor: isLike.value ? .statusNotification : null,
-                      onTap: () {
-                        AppUseCase.likeFeed(
-                          context,
-                          id: feed.id,
-                          value: !isLike.value,
-                          isLike: isLike,
-                          likeCount: likeCount,
-                        );
-                      },
-                    ),
+                    if (!feed.isRestricted) ...[
+                      GdsButton.text(
+                        type: .borderless,
+                        size: .lg,
+                        variant: .assistive,
+                        label: likeCount.value.compact,
+                        leadingIcon: isLike.value ? .heartFill : .heart,
+                        iconColor: isLike.value ? .statusNotification : null,
+                        onTap: () {
+                          AppUseCase.likeFeed(
+                            context,
+                            id: feed.id,
+                            value: !isLike.value,
+                            isLike: isLike,
+                            likeCount: likeCount,
+                          );
+                        },
+                      ),
+                    ],
 
                     // 댓글 개수 표시
                     GdsButton.text(

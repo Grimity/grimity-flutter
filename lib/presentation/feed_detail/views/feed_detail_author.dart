@@ -8,8 +8,8 @@ import 'package:gap/gap.dart';
 import 'package:gds_flutter/gds_flutter.dart';
 import 'package:grimity/api/api.dart';
 import 'package:grimity/app/app_use_case.dart';
-import 'package:grimity/presentation/feed_detail/pages/feed_detail_page.dart';
 import 'package:grimity/presentation/profile/pages/profile_page.dart';
+import 'package:grimity/widgets/app_album.dart';
 import 'package:pervice/pervice.dart';
 
 /// 피드 작성자의 프로필과 관련된 피드 목록을 표시하는 화면.
@@ -51,8 +51,8 @@ class FeedDetailAuthor extends StatelessWidget {
         likeCount: 0,
         viewCount: 0,
         isAdult: false,
-        isRestricted: false,
         isPublic: true,
+        isRestricted: false,
         cards: [],
         createdAt: .now(),
         commentCount: 0,
@@ -162,7 +162,16 @@ class FeedDetailAuthor extends StatelessWidget {
 
                       return SizedBox(
                         width: width,
-                        child: buildFeed(context, feed),
+                        child: AppAlbum(
+                          id: feed.id,
+                          thumbnail: feed.thumbnail,
+                          title: feed.title,
+                          nickname: authorName,
+                          likeCount: feed.likeCount.toInt(),
+                          viewCount: feed.viewCount.toInt(),
+                          isLike: feed.isLike,
+                          isRestricted: feed.isRestricted,
+                        ),
                       );
                     },
                   );
@@ -172,41 +181,6 @@ class FeedDetailAuthor extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-
-  /// 작성자의 각 작품을 좋아요 상태와 함께 앨범 카드로 표시합니다.
-  Widget buildFeed(BuildContext context, UserFeedResponse feed) {
-    final isLike = context.sharedStateOf(
-      () => feed.isLike,
-      key: ValueKey('feed-${feed.id}:is-like'),
-    );
-
-    final likeCount = context.sharedStateOf(
-      () => feed.likeCount.toInt(),
-      key: ValueKey('feed-${feed.id}:like-count'),
-    );
-
-    return GdsAlbum(
-      image: feed.thumbnail.toImage(),
-      title: feed.title,
-      nickname: authorName,
-      likeCount: likeCount.value,
-      viewCount: feed.viewCount.toInt(),
-      like: isLike.value,
-      onTap: () {
-        // 피드 상세 페이지로 이동.
-        context.push(FeedDetailPage(id: feed.id));
-      },
-      onLike: (value) {
-        AppUseCase.likeFeed(
-          context,
-          id: feed.id,
-          value: value,
-          isLike: isLike,
-          likeCount: likeCount,
-        );
-      },
     );
   }
 }

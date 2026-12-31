@@ -29,7 +29,11 @@ class FeedDetailLatestFeeds extends StatelessWidget {
           viewCount: 0,
           isAdult: false,
           isRestricted: false,
-          author: .new(id: '', name: 'Placeholder', url: ''),
+          author: .new(
+            id: '',
+            name: 'Placeholder',
+            url: '',
+          ),
           createdAt: .now(),
           isLike: false,
         );
@@ -73,7 +77,7 @@ class FeedDetailLatestFeeds extends StatelessWidget {
               itemBuilder: (context, index) {
                 final feed = feeds[index];
 
-                return (
+                return .new(
                   id: feed.id,
                   thumbnail: feed.thumbnail,
                   title: feed.title,
@@ -81,6 +85,7 @@ class FeedDetailLatestFeeds extends StatelessWidget {
                   likeCount: feed.likeCount.toInt(),
                   viewCount: feed.viewCount.toInt(),
                   isLike: feed.isLike,
+                  isRestricted: feed.isRestricted,
                 );
               },
             );

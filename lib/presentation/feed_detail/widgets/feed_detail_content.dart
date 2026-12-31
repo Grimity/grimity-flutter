@@ -48,15 +48,17 @@ class FeedDetailContent extends StatelessWidget {
           ),
 
           // 본문 표시
-          GdsText(
-            content,
-            color: .textGrayBold,
-            style: context.whenDevice(
-              mobile: .body2R,
-              tablet: .body1R,
+          if (content.isNotEmpty) ...[
+            GdsText(
+              content,
+              color: .textGrayBold,
+              style: context.whenDevice(
+                mobile: .body2R,
+                tablet: .body1R,
+              ),
             ),
-          ),
-          const Gap(16),
+            const Gap(16),
+          ],
 
           // 좋아요 수, 조회 수와 작성일 표시.
           GdsUserInfo.normal(
@@ -76,7 +78,10 @@ class FeedDetailContent extends StatelessWidget {
               runSpacing: 8,
               children: tags.builder((tag) {
                 return GdsTag(
-                  size: context.whenDevice(mobile: .xs, tablet: .md),
+                  size: context.whenDevice(
+                    mobile: .xs,
+                    tablet: .md,
+                  ),
                   label: tag,
                   onTap: () {
                     // 선택한 태그로 검색 페이지 이동.

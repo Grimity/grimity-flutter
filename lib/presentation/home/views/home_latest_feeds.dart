@@ -61,7 +61,7 @@ class HomeLatestFeeds extends StatelessWidget {
             itemBuilder: (context, index) {
               final feed = feeds[index];
 
-              return (
+              return .new(
                 id: feed.id,
                 thumbnail: feed.thumbnail,
                 title: feed.title,
@@ -69,6 +69,7 @@ class HomeLatestFeeds extends StatelessWidget {
                 likeCount: feed.likeCount.toInt(),
                 viewCount: feed.viewCount.toInt(),
                 isLike: feed.isLike,
+                isRestricted: feed.isRestricted,
               );
             },
           );

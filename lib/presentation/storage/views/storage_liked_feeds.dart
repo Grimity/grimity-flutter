@@ -98,7 +98,7 @@ class StorageLikedFeeds extends StatelessWidget with GdsTabView {
                 itemBuilder: (context, index) {
                   final feed = feeds[index];
 
-                  return (
+                  return .new(
                     id: feed.id,
                     thumbnail: feed.thumbnail,
                     title: feed.title,
@@ -106,6 +106,7 @@ class StorageLikedFeeds extends StatelessWidget with GdsTabView {
                     likeCount: feed.likeCount.toInt(),
                     viewCount: feed.viewCount.toInt(),
                     isLike: true,
+                    isRestricted: feed.isRestricted,
                   );
                 },
               ),
