@@ -17,6 +17,7 @@ class AppAlbum extends StatelessWidget {
     required this.thumbnail,
     required this.title,
     required this.nickname,
+    this.rank,
     required this.likeCount,
     required this.viewCount,
     required this.isLike,
@@ -27,6 +28,7 @@ class AppAlbum extends StatelessWidget {
   final String thumbnail;
   final String title;
   final String nickname;
+  final int? rank;
   final int likeCount;
   final int viewCount;
   final bool isLike;
@@ -70,12 +72,13 @@ class AppAlbum extends StatelessWidget {
       nickname: nickname,
       likeCount: likeCount.value,
       viewCount: viewCount.value,
-      like: isMine ? null : isLike.value,
+      like: isLike.value,
+      rank: rank,
       onTap: () {
         // 피드 상세 페이지로 이동.
         context.push(FeedDetailPage(id: id));
       },
-      onLike: isRestricted ? null : onLike,
+      onLike: isMine || isRestricted ? null : onLike,
     );
   }
 }

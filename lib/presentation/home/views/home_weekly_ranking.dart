@@ -7,11 +7,9 @@ import 'package:flutter/widgets.dart';
 import 'package:gap/gap.dart';
 import 'package:gds_flutter/gds_flutter.dart';
 import 'package:grimity/api/api.dart';
-import 'package:grimity/app/app_use_case.dart';
-import 'package:grimity/presentation/feed_detail/pages/feed_detail_page.dart';
 import 'package:grimity/presentation/home/widgets/home_section.dart';
 import 'package:grimity/presentation/navigation/navigation_page.dart';
-import 'package:pervice/pervice.dart';
+import 'package:grimity/widgets/app_album.dart';
 
 /// 홈 화면에서 주간 랭킹 피드를 가로 형태의 앨범 카드 목록을 표시하는 위젯.
 class HomeWeeklyRanking extends StatelessWidget {
@@ -83,9 +81,21 @@ class HomeWeeklyRanking extends StatelessWidget {
                   // 대용량 이미지로 인한 성능 이슈로 0 픽셀로 조정.
                   cacheExtent: 0,
                   itemBuilder: (context, index) {
+                    final feed = feeds[index];
+
                     return SizedBox(
                       width: width,
-                      child: buildFeed(context, index, feeds[index]),
+                      child: AppAlbum(
+                        id: feed.id,
+                        thumbnail: feed.thumbnail,
+                        title: feed.title,
+                        nickname: feed.author.name,
+                        rank: index + 1,
+                        likeCount: feed.likeCount.toInt(),
+                        viewCount: feed.viewCount.toInt(),
+                        isLike: feed.isLike,
+                        isRestricted: feed.isRestricted,
+                      ),
                     );
                   },
                 );
@@ -94,44 +104,6 @@ class HomeWeeklyRanking extends StatelessWidget {
           },
         ),
       ),
-    );
-  }
-
-  /// 주간 랭킹의 각 피드를 앨범 카드로 표시하는 빌더.
-  Widget buildFeed(BuildContext context, int index, FeedRankingResponse feed) {
-    final isLike = context.sharedStateOf(
-      () => feed.isLike,
-      key: ValueKey('feed-${feed.id}:is-like'),
-    );
-
-    final likeCount = context.sharedStateOf(
-      () => feed.likeCount.toInt(),
-      key: ValueKey('feed-${feed.id}:like-count'),
-    );
-
-    return GdsAlbum(
-      rank: index + 1,
-      image: feed.thumbnail.toImage(),
-      title: feed.title,
-      nickname: feed.author.name,
-      likeCount: likeCount.value,
-      viewCount: feed.viewCount.toInt(),
-      like: feed.isRestricted ? null : isLike.value,
-      onTap: () {
-        // 피드 상세 페이지로 이동.
-        context.push(FeedDetailPage(id: feed.id));
-      },
-      onLike: feed.isRestricted
-          ? null
-          : (value) {
-              AppUseCase.likeFeed(
-                context,
-                id: feed.id,
-                value: value,
-                isLike: isLike,
-                likeCount: likeCount,
-              );
-            },
     );
   }
 }

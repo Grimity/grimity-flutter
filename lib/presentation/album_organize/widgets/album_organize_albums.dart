@@ -100,6 +100,7 @@ class AlbumOrganizeAlbums extends StatelessWidget {
               nickname: profile.name,
               likeCount: feed.likeCount.toInt(),
               viewCount: feed.viewCount.toInt(),
+              like: feed.isLike,
               checked: checked,
               onTap: () {
                 // 그림을 선택하거나 해제합니다.
